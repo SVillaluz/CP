@@ -29,7 +29,7 @@ function Login() {
   return (
     <main className="log">
       <aside className="log__marca">
-        <span className="log__logo">CP</span>
+        <span className="log__logo"></span>
 
         <svg className="log__anillos" viewBox="0 0 600 600" aria-hidden="true">
           {[80, 160, 240, 320, 400, 480, 560].map((r) => (
