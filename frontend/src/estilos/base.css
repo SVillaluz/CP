@@ -1,0 +1,58 @@
+/* Base de toda la app: colores, tipos y tema claro/oscuro. Rejilla de 4px. */
+:root {
+  --negro: #0a0a0a;
+  --blanco: #ffffff;
+  --gris-claro: #a3a3a3; /* texto secundario sobre negro, 7.9:1 */
+  --gris-medio: #5c5c5c; /* texto secundario sobre blanco, 6.9:1 */
+  --linea-clara: rgba(255, 255, 255, 0.22);
+  --linea-oscura: #d4d4d4;
+  --sans: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', Consolas, ui-monospace, monospace;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  --fondo: var(--blanco);
+  --tinta: var(--negro);
+  --suave: var(--gris-medio);
+  --linea: var(--linea-oscura);
+  --hover: #262626;
+  --borde-panel: transparent;
+
+  font: 400 16px/1.5 var(--sans);
+  color: var(--tinta);
+  background: var(--fondo);
+  color-scheme: light;
+  -webkit-font-smoothing: antialiased;
+}
+
+:root[data-tema='oscuro'] {
+  --fondo: #141414;
+  --tinta: #f5f5f5;
+  --suave: var(--gris-claro);
+  --linea: #3d3d3d;
+  --hover: #d4d4d4;
+  --borde-panel: var(--linea);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

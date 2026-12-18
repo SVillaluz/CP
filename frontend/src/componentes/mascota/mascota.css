@@ -1,0 +1,120 @@
+/* Mascota de TiCkTon: esquina inferior derecha de la pantalla, sin movimiento */
+.mascota {
+  --amarillo: #ffc20a;
+  --negro: #0a0a0a;
+  position: fixed;
+  right: 20px;
+  bottom: 12px;
+  z-index: 5;
+  width: 150px;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Todo lo dibujado con trazo grueso, como en el bosquejo */
+.mascota path,
+.mascota circle,
+.mascota ellipse,
+.mascota rect {
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Extremidades: del color de la tinta del tema, para que se vean en claro y en oscuro */
+.mascota__pierna,
+.mascota__brazo path,
+.mascota__ceja {
+  fill: none;
+  stroke: var(--tinta, var(--negro));
+}
+
+.mascota__mano {
+  fill: var(--amarillo);
+  stroke: var(--tinta, var(--negro));
+}
+
+.mascota__cuerpo {
+  fill: var(--amarillo);
+  stroke: var(--negro);
+}
+
+.mascota__marca {
+  fill: none;
+  stroke: var(--negro);
+  stroke-width: 7;
+}
+
+.mascota__puntos circle {
+  fill: var(--negro);
+  stroke: none;
+}
+
+.mascota__globo {
+  fill: #fff;
+  stroke: var(--negro);
+}
+
+.mascota__pupila {
+  fill: var(--negro);
+  stroke: none;
+}
+
+.mascota__pulgar {
+  fill: none;
+  stroke: var(--tinta, var(--negro));
+}
+
+/* Cada pieza gira o escala sobre su propio centro o su articulación */
+.mascota__todo,
+.mascota__ojo,
+.mascota__pupila,
+.mascota__pierna,
+.mascota__brazo,
+.mascota__ceja {
+  transform-box: fill-box;
+}
+
+.mascota__ojo,
+.mascota__ceja {
+  transform-origin: center;
+}
+
+.mascota__pierna,
+.mascota__brazo {
+  transform-origin: top center;
+}
+
+.mascota__brazo--i {
+  transform-origin: top right;
+}
+
+.mascota__brazo--d {
+  transform-origin: top left;
+}
+
+/* Poses según el campo con foco */
+.mascota[data-estado='correo'] .mascota__pupila {
+  translate: -4px -5px;
+}
+
+.mascota[data-estado='clave'] .mascota__ojo {
+  scale: 1 0.08;
+}
+
+.mascota[data-estado='espia'] .mascota__ojo {
+  scale: 1.18 1.18;
+}
+
+.mascota[data-estado='espia'] .mascota__pupila {
+  translate: -3px -4px;
+  scale: 0.8;
+}
+
+@media (max-width: 860px) {
+  .mascota {
+    right: 8px;
+    width: 96px;
+  }
+}

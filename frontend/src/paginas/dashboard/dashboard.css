@@ -1,0 +1,32 @@
+/* Dashboard: barra lateral a la izquierda y el contenido a la derecha */
+.dash {
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr);
+  min-height: 100vh;
+  color: var(--tinta);
+  background: var(--fondo);
+}
+
+.dash__principal {
+  padding: 48px 40px 32px;
+}
+
+.dash .menu {
+  max-width: 720px;
+  margin: 0;
+}
+
+.dash .menu__lista {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+@media (max-width: 860px) {
+  .dash {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .dash__principal {
+    padding: 32px 20px;
+  }
+}

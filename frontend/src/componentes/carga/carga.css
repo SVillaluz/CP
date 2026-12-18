@@ -1,0 +1,420 @@
+/* Pantalla de carga: fondo plano del tema, la mascota es lo único con color */
+.carga {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 24px;
+  padding: 96px 24px 24px;
+  color: var(--tinta);
+  background: var(--fondo);
+  transition: opacity 400ms ease;
+}
+
+/* Al iniciar sesión aparece con un fundido corto, para que no corte de golpe el login */
+.carga[data-entrando] {
+  animation: aparecer 250ms ease both;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+
+.carga[data-saliendo] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.carga .mascota {
+  position: relative;
+  right: auto;
+  bottom: auto;
+  width: min(320px, 72vw);
+}
+
+/* Corre en el sitio: el cuerpo rebota, las piernas y los brazos se cruzan y se inclina hacia delante */
+.carga .mascota__todo {
+  rotate: 7deg;
+  transform-origin: 50% 100%;
+  animation:
+    trote 0.3s ease-in-out infinite,
+    salto 2s linear infinite;
+}
+
+.carga .mascota__pierna--i,
+.carga .mascota__brazo--d {
+  animation: paso 0.3s ease-in-out infinite alternate;
+}
+
+.carga .mascota__pierna--d,
+.carga .mascota__brazo--i {
+  animation: paso 0.3s ease-in-out infinite alternate-reverse;
+}
+
+/* Cara de susto: ojos muy abiertos con la pupila chica y cejas arriba */
+.carga .mascota__ojo {
+  scale: 1.15;
+}
+
+.carga .mascota__pupila {
+  scale: 0.7;
+  translate: 4px 0;
+}
+
+.carga .mascota__ceja--i {
+  rotate: -10deg;
+  translate: 0 -5px;
+}
+
+.carga .mascota__ceja--d {
+  rotate: 10deg;
+  translate: 0 -5px;
+}
+
+@keyframes trote {
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+/* Cada 2 s salta dos veces, justo cuando un obstáculo pasa bajo sus pies: el de la bola de
+   papel tiene un retardo de -1 s, así que sus saltos caen en 0 s y 1 s */
+@keyframes salto {
+  0%,
+  27.5%,
+  50%,
+  77.5%,
+  100% {
+    transform: translateY(0);
+  }
+  13%,
+  63% {
+    transform: translateY(-44px);
+  }
+}
+
+@keyframes paso {
+  from {
+    rotate: -30deg;
+  }
+  to {
+    rotate: 30deg;
+  }
+}
+
+/* La torre de hojas rebota con ella y se balancea a contratiempo */
+.carga__pila {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation:
+    trote 0.3s ease-in-out infinite,
+    salto 2s linear infinite,
+    balanceo 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes balanceo {
+  from {
+    rotate: -7deg;
+  }
+  to {
+    rotate: 7deg;
+  }
+}
+
+.carga .carga__hoja {
+  fill: #fff;
+  stroke: var(--negro);
+  stroke-width: 4;
+}
+
+.carga .carga__hoja--boleto {
+  fill: var(--amarillo);
+}
+
+/* Hojas sueltas. Cada una repite un ciclo de 1,6 s y arranca en un punto distinto (retardos
+   negativos) para que ya haya hojas en el aire desde el primer cuadro */
+.carga__vuelo {
+  opacity: 0;
+  animation: 1.6s linear infinite;
+  animation-delay: calc(var(--i) * -0.23s);
+}
+
+.carga__vuelo--atras {
+  animation-name: atras;
+}
+
+.carga__vuelo--sube {
+  animation-name: sube;
+}
+
+.carga__vuelo--cae {
+  animation-name: cae;
+}
+
+.carga__giro {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-delay: calc(var(--i) * -0.23s);
+  animation-iteration-count: infinite;
+}
+
+.carga__giro--atras,
+.carga__giro--sube {
+  animation-name: aletea;
+  animation-duration: calc(0.55s + var(--i) * 0.06s);
+  animation-direction: alternate;
+  animation-timing-function: ease-in-out;
+}
+
+/* Al caer da vueltas y, al llegar al suelo, se aplasta y se queda tumbada */
+.carga__giro--cae {
+  animation-name: tumba;
+  animation-duration: 1.6s;
+  animation-timing-function: linear;
+}
+
+.carga .carga__giro path,
+.carga .carga__cara path {
+  fill: #fff;
+  stroke: var(--negro);
+  stroke-width: 3.5;
+  stroke-linejoin: round;
+}
+
+.carga .carga__giro path + path,
+.carga .carga__cara path + path {
+  fill: none;
+  stroke-width: 3;
+}
+
+.carga .carga__giro--boleto path:first-child {
+  fill: var(--amarillo);
+}
+
+/* Se pierde hacia atrás con el viento */
+@keyframes atras {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  10%,
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: -300px 0;
+  }
+}
+
+/* Sale volando hacia arriba y se desvanece */
+@keyframes sube {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  10%,
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: -190px -170px;
+  }
+}
+
+/* Cae hasta el suelo (206 px más abajo) y se va con la cinta, a su misma velocidad (~240 px/s) */
+@keyframes cae {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+    animation-timing-function: ease-in;
+  }
+  8% {
+    opacity: 1;
+  }
+  50% {
+    translate: -110px 206px;
+    animation-timing-function: linear;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: -300px 206px;
+  }
+}
+
+@keyframes aletea {
+  from {
+    translate: 0 -34px;
+    rotate: -45deg;
+  }
+  to {
+    translate: 0 46px;
+    rotate: 55deg;
+  }
+}
+
+@keyframes tumba {
+  0% {
+    rotate: -30deg;
+    scale: 1 1;
+  }
+  48% {
+    rotate: 330deg;
+    scale: 1 1;
+  }
+  56%,
+  100% {
+    rotate: 330deg;
+    scale: 1 0.22;
+  }
+}
+
+/* Obstáculos de papel que vienen por el suelo a la velocidad de la cinta (480 px en 2 s).
+   El montón y la bola se cruzan con un segundo de diferencia */
+.carga__obstaculo {
+  animation: avanza 2s linear infinite;
+}
+
+.carga__obstaculo--bola {
+  animation-delay: -1s;
+}
+
+.carga .carga__obstaculo rect,
+.carga .carga__obstaculo circle {
+  fill: #fff;
+  stroke: var(--negro);
+  stroke-width: 4;
+}
+
+.carga .carga__obstaculo path {
+  fill: none;
+  stroke: var(--negro);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@keyframes avanza {
+  from {
+    translate: 420px 0;
+  }
+  to {
+    translate: -60px 0;
+  }
+}
+
+/* Hoja en la cara: llega volando de frente, se pega unos instantes y sale despegada */
+.carga__cara {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cara 2s linear infinite;
+}
+
+@keyframes cara {
+  0%,
+  26% {
+    opacity: 0;
+    translate: 260px -10px;
+    rotate: 20deg;
+    scale: 1.2;
+  }
+  27% {
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  35% {
+    opacity: 1;
+    translate: 0 0;
+    rotate: -8deg;
+    scale: 2.4;
+  }
+  40% {
+    translate: 0 0;
+    rotate: 6deg;
+    scale: 2.4;
+  }
+  44% {
+    translate: 0 0;
+    rotate: -4deg;
+    scale: 2.4;
+  }
+  47.5% {
+    opacity: 1;
+    translate: 0 0;
+    rotate: 0deg;
+    scale: 2.4;
+    animation-timing-function: ease-out;
+  }
+  53% {
+    opacity: 1;
+    translate: -80px -120px;
+    rotate: -220deg;
+    scale: 1.5;
+  }
+  54%,
+  100% {
+    opacity: 0;
+    translate: -80px -120px;
+    rotate: -220deg;
+    scale: 1.5;
+  }
+}
+
+/* Rayas de velocidad detrás del cuerpo */
+.carga .carga__rayas path {
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 4;
+  opacity: 0.35;
+  animation: rayas 0.3s linear infinite;
+}
+
+@keyframes rayas {
+  50% {
+    translate: -14px 0;
+    opacity: 0.1;
+  }
+}
+
+/* Suelo: rayas que se deslizan hacia atrás, como una cinta de correr (72 px cada 0,3 s) */
+.carga .carga__suelo {
+  stroke: var(--tinta);
+  stroke-width: 4;
+  stroke-dasharray: 32 40;
+  opacity: 0.6;
+  animation: suelo 0.3s linear infinite;
+}
+
+@keyframes suelo {
+  to {
+    stroke-dashoffset: -72;
+  }
+}
+
+.carga__texto {
+  margin: 8px 0 0;
+  font: 400 14px/1.4 var(--mono);
+  color: var(--tinta);
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carga *,
+  .carga {
+    animation: none !important;
+  }
+
+  .carga__vuelo,
+  .carga__obstaculo {
+    display: none;
+  }
+}

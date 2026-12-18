@@ -1,0 +1,62 @@
+/* Logo de color: boleto con el visto bueno. */
+/* Logo de color. --acento es el color del boleto; cada capa tiene su profundidad */
+.logo {
+  --tinta-boleto: #0a0a0a;
+  overflow: visible;
+}
+
+.logo__lineas,
+.logo__eco,
+.logo__perforacion,
+.logo__check {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.logo__lineas {
+  --prof: 28px;
+  stroke: currentColor;
+  stroke-width: 4;
+  opacity: 0.55;
+}
+
+.logo__eco {
+  --prof: -24px;
+  stroke: currentColor;
+  stroke-width: 3;
+  opacity: 0.3;
+  transform: translate(-9px, 9px);
+}
+
+.logo__boleto {
+  --prof: 6px;
+}
+
+.logo__cuerpo {
+  fill: var(--acento, #ffb21a);
+}
+
+.logo__perforacion {
+  stroke: var(--tinta-boleto);
+  stroke-width: 3;
+  stroke-dasharray: 3 5;
+  opacity: 0.45;
+}
+
+.logo__check {
+  --prof: 20px;
+  stroke: var(--tinta-boleto);
+  stroke-width: 8;
+}
+
+.logo__capa {
+  translate: calc(var(--px, 0) * var(--prof)) calc(var(--py, 0) * var(--prof));
+  transition: translate 300ms var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo__capa {
+    translate: none;
+  }
+}

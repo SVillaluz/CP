@@ -1,0 +1,131 @@
+/* Menú principal del dashboard */
+.menu {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 400px;
+  margin: auto 0;
+}
+
+.menu h2 {
+  margin: 0 0 8px;
+  font: 500 28px/1.2 var(--mono);
+  animation: entrar 400ms var(--ease) both;
+}
+
+.menu__lista {
+  display: grid;
+  gap: 12px;
+  margin: 24px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu__lista li {
+  animation: entrar 400ms var(--ease) both;
+  animation-delay: calc(120ms + var(--i) * 70ms);
+}
+
+.menu__ayuda {
+  margin: 0 0 8px;
+  color: var(--suave);
+}
+
+/* Tarjeta (las opciones y el botón de salir): icono a la izquierda, texto a la derecha. Con el
+   ratón encima se inclina hacia él en 3D (--rx y --ry los pone menu.jsx) y el icono y el texto
+   se adelantan en Z. */
+.menu__tarjeta {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  column-gap: 16px;
+  align-items: center;
+  padding: 16px 20px;
+  font: inherit;
+  text-align: left;
+  color: var(--tinta);
+  text-decoration: none;
+  background: none;
+  border: 1px solid var(--linea);
+  border-radius: 12px;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateX(calc(var(--ry, 0) * -9deg)) rotateY(calc(var(--rx, 0) * 11deg));
+  transition: transform 500ms var(--ease), border-color 150ms var(--ease), box-shadow 300ms var(--ease);
+}
+
+.menu__tarjeta:hover,
+.menu__tarjeta:focus-visible {
+  border-color: var(--tinta);
+}
+
+.menu__tarjeta:focus-visible {
+  outline: 2px solid var(--tinta);
+  outline-offset: 3px;
+}
+
+.menu__icono {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--linea);
+  border-radius: 10px;
+  transition: transform 300ms var(--ease), color 150ms var(--ease), background-color 150ms var(--ease),
+    border-color 150ms var(--ease);
+}
+
+.menu__icono svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.menu__tarjeta:hover .menu__icono,
+.menu__tarjeta:focus-visible .menu__icono {
+  color: var(--fondo);
+  background: var(--tinta);
+  border-color: var(--tinta);
+}
+
+.menu__tarjeta strong,
+.menu__texto {
+  transition: transform 300ms var(--ease);
+}
+
+.menu__texto {
+  font-size: 14px;
+  color: var(--suave);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .menu__tarjeta:hover {
+    transition-duration: 120ms, 150ms, 300ms;
+    box-shadow: 0 20px 32px -20px rgba(0, 0, 0, 0.45);
+  }
+
+  .menu__tarjeta:hover .menu__icono {
+    transform: translateZ(36px);
+  }
+
+  .menu__tarjeta:hover strong,
+  .menu__tarjeta:hover .menu__texto {
+    transform: translateZ(18px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu__tarjeta {
+    transform: none;
+  }
+}
+
+.menu__nota {
+  margin: 16px 0 0;
+  font-size: 12px;
+  color: var(--suave);
+}

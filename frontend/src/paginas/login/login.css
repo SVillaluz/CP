@@ -1,0 +1,426 @@
+/* Login: lado negro con el mensaje y los fractales, lado del formulario */
+.log {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 100svh;
+}
+
+/* Lado negro */
+.log__marca {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px 56px;
+  overflow: hidden;
+  color: var(--blanco);
+  background: var(--negro);
+}
+
+.log__anillos {
+  position: absolute;
+  right: -8%;
+  bottom: -8%;
+  width: 96%;
+  max-width: 760px;
+  fill: none;
+  stroke: var(--linea-clara);
+  stroke-width: 1;
+  pointer-events: none;
+}
+
+.log__titulo {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  container-type: inline-size;
+}
+
+/* El tamaño sale del ancho disponible: --cols columnas de ~0.6em */
+.log__tick {
+  color: #ffb21a; /* el mismo ámbar del boleto del logo */
+}
+
+.log__titulo pre {
+  margin: 0;
+  font: 400 min(8px, calc(100cqw / (var(--cols) * 0.6))) / 1.15 Consolas, ui-monospace, monospace;
+}
+
+/* Parallax: cada capa se mueve a distinta profundidad */
+.log__anillos,
+.log__titulo {
+  translate: calc(var(--px, 0) * var(--profundidad)) calc(var(--py, 0) * var(--profundidad));
+  transition: translate 300ms var(--ease);
+}
+
+.log__anillos {
+  --profundidad: -40px;
+}
+
+.log__titulo {
+  --profundidad: 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .log__anillos,
+  .log__titulo {
+    translate: none;
+  }
+}
+
+/* Lado blanco */
+.log__panel {
+  position: relative;
+  border-left: 1px solid var(--borde-panel);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 48px 32px 32px;
+}
+
+.log__form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 400px;
+  margin: auto 0;
+  animation: entrar 400ms var(--ease) both;
+}
+
+.log__form h2 {
+  margin: 0 0 8px;
+  font: 500 32px/1.2 var(--mono);
+  letter-spacing: -0.01em;
+}
+
+.log__ayuda {
+  margin: 0 0 32px;
+  color: var(--suave);
+}
+
+.log__form label {
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.log__form input[type='email'],
+.log__form input[type='password'],
+.log__form input[type='text'] {
+  width: 100%;
+  height: 48px;
+  margin-bottom: 20px;
+  padding: 0 16px;
+  font: inherit;
+  color: var(--tinta);
+  background: var(--fondo);
+  border: 1px solid var(--linea);
+  border-radius: 8px;
+  transition: border-color 150ms var(--ease);
+}
+
+.log__form input::placeholder {
+  color: #8a8a8a;
+}
+
+.log__form input:hover {
+  border-color: var(--tinta);
+}
+
+.log__form input:focus-visible,
+.log__form button:focus-visible,
+.log__form a:focus-visible {
+  outline: 2px solid var(--tinta);
+  outline-offset: 2px;
+}
+
+.log__clave {
+  position: relative;
+}
+
+.log__clave input[type] {
+  padding-right: 128px;
+}
+
+.log__clave button {
+  position: absolute;
+  top: 0;
+  right: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--suave);
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: color 150ms var(--ease);
+}
+
+.log__clave svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.log__clave button:hover {
+  color: var(--tinta);
+}
+
+.log__fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 32px;
+  font-size: 14px;
+}
+
+.log__check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.log__check input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--tinta);
+}
+
+.log__fila a {
+  color: var(--tinta);
+  text-underline-offset: 4px;
+}
+
+.log__enviar {
+  height: 52px;
+  font: inherit;
+  font-weight: 500;
+  color: var(--fondo);
+  background: var(--tinta);
+  border: 1px solid var(--tinta);
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    background-color 150ms var(--ease),
+    transform 100ms var(--ease);
+}
+
+.log__enviar:hover {
+  background: var(--hover);
+}
+
+.log__enviar:active {
+  transform: scale(0.98);
+}
+
+.log__aviso {
+  min-height: 24px;
+  margin: 16px 0 0;
+  font-size: 14px;
+  color: var(--suave);
+}
+
+.log__pie {
+  color: var(--suave);
+}
+
+/* Relieve 3D en hover. El campo solo crece hacia fuera, así el cursor no lo pierde en los bordes */
+.log__form input[type='email'],
+.log__clave,
+.log__clave input[type],
+.log__enviar {
+  transition:
+    transform 200ms var(--ease),
+    box-shadow 200ms var(--ease),
+    border-color 150ms var(--ease),
+    background-color 150ms var(--ease);
+}
+
+.log__clave {
+  margin-bottom: 20px;
+  border-radius: 8px;
+}
+
+.log__clave input[type] {
+  margin-bottom: 0;
+  caret-color: var(--tinta);
+}
+
+.log__clave[data-fundido] input[type] {
+  color: transparent;
+}
+
+/* Misma caja y fuente que el texto del campo: 1px de borde + 16px de relleno */
+.log__letras {
+  position: absolute;
+  top: 0;
+  left: 17px;
+  right: 129px;
+  overflow: hidden;
+  line-height: 48px;
+  white-space: pre;
+  color: var(--tinta);
+  pointer-events: none;
+}
+
+.log__letras span {
+  animation: letra-entra 100ms linear calc(var(--i) * var(--paso)) both;
+}
+
+.log__letras--sale span {
+  animation-name: letra-sale;
+}
+
+@keyframes letra-entra {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes letra-sale {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (hover: hover) {
+  .log__form input[type='email']:hover,
+  .log__clave:hover,
+  .log__enviar:hover {
+    transform: perspective(600px) translateZ(12px) rotateX(-8deg);
+  }
+
+  .log__form input[type='email']:hover,
+  .log__clave:hover input,
+  .log__enviar:hover {
+    box-shadow:
+      0 5px 0 var(--linea),
+      0 16px 24px rgba(0, 0, 0, 0.18);
+  }
+}
+
+/* Al escribir o pulsar, el campo vuelve a quedar plano */
+.log__form input[type='email']:focus,
+.log__clave:focus-within {
+  transform: none;
+}
+
+.log__form .log__enviar:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--linea);
+}
+
+/* Mono en título, etiquetas, botón: hace pareja con el título de bloques */
+.log__form label,
+.log__form .log__enviar {
+  font-family: var(--mono);
+}
+
+/* Lienzo de los fractales: dentro del panel negro, sobre los anillos y bajo el título */
+.log__flujo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.log__panel {
+  overflow: hidden;
+}
+
+.log__form,
+.log__pie {
+  z-index: 1;
+}
+
+.log__form,
+.log__pie {
+  position: relative;
+}
+
+/* Envoltorio del formulario: lo limita a 400 px y lo centra */
+.log__escena {
+  display: grid;
+  width: 100%;
+  max-width: 400px;
+  margin: auto 0;
+}
+
+@media (max-width: 860px) {
+  .log {
+    grid-template-columns: 1fr;
+  }
+
+  .log__marca {
+    gap: 24px;
+    padding: 24px;
+  }
+
+  .log__anillos {
+    width: 100%;
+    right: -20%;
+    bottom: -30%;
+  }
+
+  .log__panel {
+    padding: 88px 24px 24px;
+    border-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .log__form {
+    animation: none;
+  }
+
+  .log__form input,
+  .log__clave,
+  .log__enviar {
+    transform: none !important;
+  }
+}
+
+/* Logo de TiCkTon: esquina superior izquierda del panel negro */
+.log__logo {
+  position: absolute;
+  top: 32px;
+  left: 32px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--blanco);
+  font: 500 20px/1 var(--mono);
+  letter-spacing: -0.02em;
+}
+
+.log__logo-icono {
+  height: 48px;
+  width: auto;
+}
+
+@media (max-width: 860px) {
+  /* En móvil entra en el flujo, encima del título, para no pisarlo */
+  .log__logo {
+    position: static;
+  }
+}
