@@ -154,9 +154,9 @@ function Login() {
           onBlur={() => setFoco("")}
         >
           <h2>Iniciar sesión</h2>
-          <p className="log__ayuda">Usa tu correo corporativo para continuar.</p>
+          <p className="log__ayuda">Usa tu correo para continuar.</p>
 
-          <label htmlFor="correo">Correo corporativo</label>
+          <label htmlFor="correo">Correo</label>
           <input
             id="correo"
             type="email"
